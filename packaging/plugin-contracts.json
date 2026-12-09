@@ -1,79 +1,148 @@
 {
-  "version": "0.1.0",
-  "plugin": "web-builder",
-  "packages": {
-    "web-builder-0.1.0-claude-code-plugin.zip": {
-      "root_prefix": "",
-      "required_files": [
-        ".claude-plugin/marketplace.json",
-        ".claude-plugin/plugin.json",
-        "CHANGELOG.md",
-        "INSTALL.md",
-        "LICENSE",
-        "README.md",
-        "skills/audience-research/SKILL.md",
-        "skills/search-performance-review/SKILL.md",
-        "skills/website-build-and-launch/SKILL.md",
-        "skills/website-competitor-research/SKILL.md",
-        "skills/website-content-and-maintenance/SKILL.md",
-        "skills/website-seo-audit/SKILL.md"
-      ],
-      "skills": [
-        "website-build-and-launch",
-        "website-content-and-maintenance",
-        "website-seo-audit",
-        "website-competitor-research",
-        "search-performance-review",
-        "audience-research"
-      ]
-    },
-    "web-builder-0.1.0-codex-chatgpt-plugin.zip": {
-      "root_prefix": "web-builder/",
-      "required_files": [
-        "web-builder/.codex-plugin/plugin.json",
-        "web-builder/CHANGELOG.md",
-        "web-builder/INSTALL.md",
-        "web-builder/LICENSE",
-        "web-builder/README.md",
-        "web-builder/skills/audience-research/SKILL.md",
-        "web-builder/skills/search-performance-review/SKILL.md",
-        "web-builder/skills/website-build-and-launch/SKILL.md",
-        "web-builder/skills/website-competitor-research/SKILL.md",
-        "web-builder/skills/website-content-and-maintenance/SKILL.md",
-        "web-builder/skills/website-seo-audit/SKILL.md"
-      ],
-      "skills": [
-        "website-build-and-launch",
-        "website-content-and-maintenance",
-        "website-seo-audit",
-        "website-competitor-research",
-        "search-performance-review",
-        "audience-research"
-      ]
-    },
-    "web-builder-0.1.0-antigravity-plugin.zip": {
-      "root_prefix": "",
-      "required_files": [
-        "CHANGELOG.md",
-        "INSTALL.md",
-        "LICENSE",
-        "README.md",
-        "plugin.json",
-        "skills/audience-research/SKILL.md",
-        "skills/search-performance-review/SKILL.md",
-        "skills/website-build-and-launch/SKILL.md",
-        "skills/website-competitor-research/SKILL.md",
-        "skills/website-content-and-maintenance/SKILL.md",
-        "skills/website-seo-audit/SKILL.md"
-      ],
-      "skills": [
-        "website-build-and-launch",
-        "website-content-and-maintenance",
-        "website-seo-audit",
-        "website-competitor-research",
-        "search-performance-review",
-        "audience-research"
-      ]
+  "web-builder-0.1.0-claude-code-plugin.zip": {
+    "manifest": ".claude-plugin/plugin.json",
+    "files": [
+      ".claude-plugin/marketplace.json",
+      ".claude-plugin/plugin.json",
+      "CHANGELOG.md",
+      "INSTALL.md",
+      "LICENSE",
+      "README.md",
+      "skills/audience-research/SKILL.md",
+      "skills/audience-research/agents/openai.yaml",
+      "skills/search-performance-review/SKILL.md",
+      "skills/search-performance-review/agents/openai.yaml",
+      "skills/website-build-and-launch/SKILL.md",
+      "skills/website-build-and-launch/agents/openai.yaml",
+      "skills/website-competitor-research/SKILL.md",
+      "skills/website-competitor-research/agents/openai.yaml",
+      "skills/website-content-and-maintenance/SKILL.md",
+      "skills/website-content-and-maintenance/agents/openai.yaml",
+      "skills/website-seo-audit/SKILL.md",
+      "skills/website-seo-audit/agents/openai.yaml"
+    ],
+    "skills": {
+      "skills/website-build-and-launch/SKILL.md": {
+        "name": "website-build-and-launch",
+        "version": "0.1.0"
+      },
+      "skills/website-content-and-maintenance/SKILL.md": {
+        "name": "website-content-and-maintenance",
+        "version": "0.1.0"
+      },
+      "skills/website-seo-audit/SKILL.md": {
+        "name": "website-seo-audit",
+        "version": "0.1.0"
+      },
+      "skills/website-competitor-research/SKILL.md": {
+        "name": "website-competitor-research",
+        "version": "0.1.0"
+      },
+      "skills/search-performance-review/SKILL.md": {
+        "name": "search-performance-review",
+        "version": "0.1.0"
+      },
+      "skills/audience-research/SKILL.md": {
+        "name": "audience-research",
+        "version": "0.1.0"
+      }
+    }
+  },
+  "web-builder-0.1.0-codex-chatgpt-plugin.zip": {
+    "manifest": "web-builder/.codex-plugin/plugin.json",
+    "files": [
+      "web-builder/.codex-plugin/plugin.json",
+      "web-builder/CHANGELOG.md",
+      "web-builder/INSTALL.md",
+      "web-builder/LICENSE",
+      "web-builder/README.md",
+      "web-builder/skills/audience-research/SKILL.md",
+      "web-builder/skills/audience-research/agents/openai.yaml",
+      "web-builder/skills/search-performance-review/SKILL.md",
+      "web-builder/skills/search-performance-review/agents/openai.yaml",
+      "web-builder/skills/website-build-and-launch/SKILL.md",
+      "web-builder/skills/website-build-and-launch/agents/openai.yaml",
+      "web-builder/skills/website-competitor-research/SKILL.md",
+      "web-builder/skills/website-competitor-research/agents/openai.yaml",
+      "web-builder/skills/website-content-and-maintenance/SKILL.md",
+      "web-builder/skills/website-content-and-maintenance/agents/openai.yaml",
+      "web-builder/skills/website-seo-audit/SKILL.md",
+      "web-builder/skills/website-seo-audit/agents/openai.yaml"
+    ],
+    "skills": {
+      "web-builder/skills/website-build-and-launch/SKILL.md": {
+        "name": "website-build-and-launch",
+        "version": "0.1.0"
+      },
+      "web-builder/skills/website-content-and-maintenance/SKILL.md": {
+        "name": "website-content-and-maintenance",
+        "version": "0.1.0"
+      },
+      "web-builder/skills/website-seo-audit/SKILL.md": {
+        "name": "website-seo-audit",
+        "version": "0.1.0"
+      },
+      "web-builder/skills/website-competitor-research/SKILL.md": {
+        "name": "website-competitor-research",
+        "version": "0.1.0"
+      },
+      "web-builder/skills/search-performance-review/SKILL.md": {
+        "name": "search-performance-review",
+        "version": "0.1.0"
+      },
+      "web-builder/skills/audience-research/SKILL.md": {
+        "name": "audience-research",
+        "version": "0.1.0"
+      }
+    }
+  },
+  "web-builder-0.1.0-antigravity-plugin.zip": {
+    "manifest": "plugin.json",
+    "files": [
+      ".claude-plugin/plugin.json",
+      "CHANGELOG.md",
+      "INSTALL.md",
+      "LICENSE",
+      "README.md",
+      "plugin.json",
+      "skills/audience-research/SKILL.md",
+      "skills/audience-research/agents/openai.yaml",
+      "skills/search-performance-review/SKILL.md",
+      "skills/search-performance-review/agents/openai.yaml",
+      "skills/website-build-and-launch/SKILL.md",
+      "skills/website-build-and-launch/agents/openai.yaml",
+      "skills/website-competitor-research/SKILL.md",
+      "skills/website-competitor-research/agents/openai.yaml",
+      "skills/website-content-and-maintenance/SKILL.md",
+      "skills/website-content-and-maintenance/agents/openai.yaml",
+      "skills/website-seo-audit/SKILL.md",
+      "skills/website-seo-audit/agents/openai.yaml"
+    ],
+    "skills": {
+      "skills/website-build-and-launch/SKILL.md": {
+        "name": "website-build-and-launch",
+        "version": "0.1.0"
+      },
+      "skills/website-content-and-maintenance/SKILL.md": {
+        "name": "website-content-and-maintenance",
+        "version": "0.1.0"
+      },
+      "skills/website-seo-audit/SKILL.md": {
+        "name": "website-seo-audit",
+        "version": "0.1.0"
+      },
+      "skills/website-competitor-research/SKILL.md": {
+        "name": "website-competitor-research",
+        "version": "0.1.0"
+      },
+      "skills/search-performance-review/SKILL.md": {
+        "name": "search-performance-review",
+        "version": "0.1.0"
+      },
+      "skills/audience-research/SKILL.md": {
+        "name": "audience-research",
+        "version": "0.1.0"
+      }
     }
   }
 }

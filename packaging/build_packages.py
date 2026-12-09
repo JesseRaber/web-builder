@@ -100,35 +100,10 @@ def load_spec():
     }
 
 
-def build_contracts_manifest(spec):
+def assemble_bundle_Maps(spec):
     ver = spec["version"]
     plugin = spec["plugin"]
     skills = spec["skills"]
-    contracts = {}
-    for bundle, root_prefix, extra_required in [
-        ("claude-code-plugin", "", [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"]),
-        ("codex-chatgpt-plugin", "%s/" % plugin, [".codex-plugin/plugin.json"]),
-        ("antigravity-plugin", "", ["plugin.json"]),
-    ]:
-        zname = "%s-%s-%s.zip" % (plugin, ver, bundle)
-        req = [root_prefix + r for r in (["README.md", "CHANGELOG.md", "LICENSE", "INSTALL.md"] + extra_required)]
-        for s in skills:
-            req.append("%sskills/%s/SKILL.md" % (root_prefix, s))
-        contracts[zname] = {
-            "root_prefix": root_prefix,
-            "required_files": sorted(req),
-            "skills": skills,
-        }
-    return {"version": ver, "plugin": plugin, "packages": contracts}
-
-
-def build_all(out_dir, status):
-    spec = load_spec()
-    ver = spec["version"]
-    plugin = spec["plugin"]
-    skills = spec["skills"]
-    out_dir.mkdir(parents=True, exist_ok=True)
-
     skill_trees = {s: collect_skill_members(s) for s in skills}
     common_root = {
         "README.md": read_normalized("README.md"),
@@ -143,7 +118,6 @@ def build_all(out_dir, status):
     for s, tree in skill_trees.items():
         for sub, data in tree.items():
             m_claude["skills/%s/%s" % (s, sub)] = data
-    write_deterministic_zip(out_dir / ("%s-%s-claude-code-plugin.zip" % (plugin, ver)), m_claude)
 
     m_codex = {}
     for k, v in common_root.items():
@@ -153,15 +127,48 @@ def build_all(out_dir, status):
     for s, tree in skill_trees.items():
         for sub, data in tree.items():
             m_codex["%s/skills/%s/%s" % (plugin, s, sub)] = data
-    write_deterministic_zip(out_dir / ("%s-%s-codex-chatgpt-plugin.zip" % (plugin, ver)), m_codex)
 
     m_agy = dict(common_root)
     m_agy["INSTALL.md"] = read_normalized("packaging/INSTALL-antigravity.md")
     m_agy["plugin.json"] = read_normalized("plugin.json")
+    m_agy[".claude-plugin/plugin.json"] = read_normalized(".claude-plugin/plugin.json")
     for s, tree in skill_trees.items():
         for sub, data in tree.items():
             m_agy["skills/%s/%s" % (s, sub)] = data
-    write_deterministic_zip(out_dir / ("%s-%s-antigravity-plugin.zip" % (plugin, ver)), m_agy)
+
+    return skill_trees, common_root, {
+        "%s-%s-claude-code-plugin.zip" % (plugin, ver): (".claude-plugin/plugin.json", "", m_claude),
+        "%s-%s-codex-chatgpt-plugin.zip" % (plugin, ver): ("%s/.codex-plugin/plugin.json" % plugin, "%s/" % plugin, m_codex),
+        "%s-%s-antigravity-plugin.zip" % (plugin, ver): ("plugin.json", "", m_agy),
+    }
+
+
+def build_contracts_manifest(spec):
+    ver = spec["version"]
+    skills = spec["skills"]
+    _, _, bundles = assemble_bundle_Maps(spec)
+    contracts = {}
+    for zname, (manifest_rel, root_prefix, members) in bundles.items():
+        contracts[zname] = {
+            "manifest": manifest_rel,
+            "files": sorted(members.keys()),
+            "skills": {
+                "%sskills/%s/SKILL.md" % (root_prefix, s): {"name": s, "version": ver}
+                for s in skills
+            },
+        }
+    return contracts
+
+
+def build_all(out_dir, status):
+    spec = load_spec()
+    ver = spec["version"]
+    plugin = spec["plugin"]
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    skill_trees, common_root, bundles = assemble_bundle_Maps(spec)
+    for zname, (_manifest_rel, _prefix, members) in bundles.items():
+        write_deterministic_zip(out_dir / zname, members)
 
     u_install = read_normalized("packaging/INSTALL-universal.md")
     lic = common_root["LICENSE"]
