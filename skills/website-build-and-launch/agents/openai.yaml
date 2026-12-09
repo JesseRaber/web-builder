@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website Build & Launch"
+  short_description: "Plan site architecture, staging previews, and launch checklists"
+  default_prompt: "Use $website-build-and-launch to help plan or review this website task."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Search Performance Review"
+  short_description: "Review Search Console exports, date windows, and conversion stages"
+  default_prompt: "Use $search-performance-review to help plan or review this website task."

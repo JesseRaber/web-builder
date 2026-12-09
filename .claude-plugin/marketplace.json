@@ -1,0 +1,15 @@
+{
+  "name": "web-builder",
+  "owner": {
+    "name": "Jesse Raber",
+    "url": "https://jesseraber.net"
+  },
+  "plugins": [
+    {
+      "name": "web-builder",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Open-source Web Builder starter plugin (6 prompt-only website and SEO skills) by Jesse Raber."
+    }
+  ]
+}

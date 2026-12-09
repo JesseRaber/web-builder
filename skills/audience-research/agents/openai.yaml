@@ -1,0 +1,4 @@
+interface:
+  display_name: "Audience Research"
+  short_description: "Turn public forum and community questions into structured content briefs"
+  default_prompt: "Use $audience-research to help plan or review this website task."

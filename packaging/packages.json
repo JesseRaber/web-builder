@@ -1,0 +1,20 @@
+{
+  "plugin": "web-builder",
+  "skill": "website-seo-audit",
+  "skills": [
+    "website-build-and-launch",
+    "website-content-and-maintenance",
+    "website-seo-audit",
+    "website-competitor-research",
+    "search-performance-review",
+    "audience-research"
+  ],
+  "bundles": [
+    "claude-code-plugin",
+    "codex-chatgpt-plugin",
+    "antigravity-plugin"
+  ],
+  "per_skill_packages": [
+    "UNIVERSAL-skill"
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "files": [
+    {
+      "path": "plugin.json",
+      "pattern": "\"version\": \"{v}\""
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "pattern": "\"version\": \"{v}\""
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "pattern": "\"version\": \"{v}\""
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "pattern": "\"version\": \"{v}\""
+    },
+    {
+      "path": "README.md",
+      "pattern": "Web Builder \\(`{v}`\\)"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "pattern": "^## {v}$"
+    },
+    {
+      "path": "packaging/INSTALL-universal.md",
+      "pattern": "v{v}"
+    },
+    {
+      "path": "packaging/INSTALL-claude-code.md",
+      "pattern": "v{v}"
+    },
+    {
+      "path": "packaging/INSTALL-codex-chatgpt.md",
+      "pattern": "v{v}"
+    },
+    {
+      "path": "packaging/INSTALL-antigravity.md",
+      "pattern": "v{v}"
+    },
+    {
+      "path": "skills/website-build-and-launch/SKILL.md",
+      "pattern": "^description: \"v{v} "
+    },
+    {
+      "path": "skills/website-build-and-launch/SKILL.md",
+      "pattern": "^  version: \"{v}\"$"
+    },
+    {
+      "path": "skills/website-build-and-launch/SKILL.md",
+      "pattern": "Loaded Website Build & Launch v{v}"
+    },
+    {
+      "path": "skills/website-content-and-maintenance/SKILL.md",
+      "pattern": "^description: \"v{v} "
+    },
+    {
+      "path": "skills/website-content-and-maintenance/SKILL.md",
+      "pattern": "^  version: \"{v}\"$"
+    },
+    {
+      "path": "skills/website-content-and-maintenance/SKILL.md",
+      "pattern": "Loaded Website Content & Maintenance v{v}"
+    },
+    {
+      "path": "skills/website-seo-audit/SKILL.md",
+      "pattern": "^description: \"v{v} "
+    },
+    {
+      "path": "skills/website-seo-audit/SKILL.md",
+      "pattern": "^  version: \"{v}\"$"
+    },
+    {
+      "path": "skills/website-seo-audit/SKILL.md",
+      "pattern": "Loaded Website SEO Audit v{v}"
+    },
+    {
+      "path": "skills/website-competitor-research/SKILL.md",
+      "pattern": "^description: \"v{v} "
+    },
+    {
+      "path": "skills/website-competitor-research/SKILL.md",
+      "pattern": "^  version: \"{v}\"$"
+    },
+    {
+      "path": "skills/website-competitor-research/SKILL.md",
+      "pattern": "Loaded Website Competitor Research v{v}"
+    },
+    {
+      "path": "skills/search-performance-review/SKILL.md",
+      "pattern": "^description: \"v{v} "
+    },
+    {
+      "path": "skills/search-performance-review/SKILL.md",
+      "pattern": "^  version: \"{v}\"$"
+    },
+    {
+      "path": "skills/search-performance-review/SKILL.md",
+      "pattern": "Loaded Search Performance Review v{v}"
+    },
+    {
+      "path": "skills/audience-research/SKILL.md",
+      "pattern": "^description: \"v{v} "
+    },
+    {
+      "path": "skills/audience-research/SKILL.md",
+      "pattern": "^  version: \"{v}\"$"
+    },
+    {
+      "path": "skills/audience-research/SKILL.md",
+      "pattern": "Loaded Audience Research v{v}"
+    }
+  ],
+  "independent_version_files": [
+    "packaging/build_packages.py",
+    "packaging/check_versions.py",
+    "packaging/verify_release.py",
+    "packaging/check_skill_duplicates.py"
+  ],
+  "history": [
+    "CHANGELOG.md",
+    "packaging/RELEASE_NOTES_v*.md",
+    "HOST_INSTALL_LOG.md",
+    "tests/*.py"
+  ]
+}

@@ -1,0 +1,65 @@
+# Multi-skill CI workflow derived from github-release v1.11.0 templates/ci.yml.
+name: CI
+
+on:
+  push:
+    branches: [main, 'release/**', 'v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.11'}
+          - {os: windows-latest, python: '3.11'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests
+        shell: bash
+        run: |
+          python -m unittest discover -s tests -v
+      - name: Gate checks (versions agree, notes lint, record encoding, workflow is draft-first)
+        shell: bash
+        run: |
+          VERSION=$(python packaging/build_packages.py --describe | python -c 'import json,sys; print(json.load(sys.stdin)["version"])')
+          python packaging/check_versions.py --repo . --config packaging/version_files.json \
+            --version "$VERSION" --previous-from-changelog --workflow .github/workflows/release.yml
+      - name: Deterministic archive build
+        shell: bash
+        run: |
+          python packaging/build_packages.py "$RUNNER_TEMP/out" --status "CI build, not published"
+          python packaging/verify_release.py --assets "$RUNNER_TEMP/out" --plugin-contracts packaging/plugin-contracts.json
+      - name: Check Markdown from built ZIPs (Ubuntu)
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          python packaging/release_checks.py package-syntax "$RUNNER_TEMP/out"
+          python packaging/release_checks.py package-markdown "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sums-${{ matrix.os }}-${{ matrix.python }}
+          path: ${{ runner.temp }}/out/SHA256SUMS.txt
+
+  same-bytes:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: sums-*
+          path: sums/
+      - name: Confirm Ubuntu and Windows archives are byte-identical
+        run: |
+          diff -u sums/sums-ubuntu-latest-3.11/SHA256SUMS.txt sums/sums-windows-latest-3.11/SHA256SUMS.txt

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website Competitor Research"
+  short_description: "Analyze search competitors, topic gaps, and local/service page structure"
+  default_prompt: "Use $website-competitor-research to help plan or review this website task."

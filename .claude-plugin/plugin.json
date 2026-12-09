@@ -1,0 +1,21 @@
+{
+  "name": "web-builder",
+  "displayName": "Web Builder",
+  "version": "0.1.0",
+  "description": "Open-source Web Builder starter plugin (6 prompt-only skills) by Jesse Raber: website build and launch, content and maintenance, SEO audit, competitor research, search performance review, and audience research.",
+  "author": {
+    "name": "Jesse Raber",
+    "url": "https://jesseraber.net"
+  },
+  "homepage": "https://jesseraber.net",
+  "repository": "https://github.com/JesseRaber/web-builder",
+  "license": "MIT",
+  "keywords": [
+    "web-builder",
+    "website-launch",
+    "seo-audit",
+    "search-console",
+    "competitor-research",
+    "audience-research"
+  ]
+}

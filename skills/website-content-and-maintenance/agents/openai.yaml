@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website Content & Maintenance"
+  short_description: "Draft and review website page updates, metadata, and internal links"
+  default_prompt: "Use $website-content-and-maintenance to help plan or review this website task."

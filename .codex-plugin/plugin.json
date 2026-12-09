@@ -1,0 +1,29 @@
+{
+  "name": "web-builder",
+  "version": "0.1.0",
+  "description": "Open-source Web Builder starter plugin (6 prompt-only skills) by Jesse Raber: website build and launch, content and maintenance, SEO audit, competitor research, search performance review, and audience research.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Jesse Raber",
+    "url": "https://jesseraber.net"
+  },
+  "homepage": "https://jesseraber.net",
+  "repository": "https://github.com/JesseRaber/web-builder",
+  "license": "MIT",
+  "interface": {
+    "displayName": "Web Builder",
+    "shortDescription": "Evidence-first website, content, and SEO checklists",
+    "longDescription": "Six lightweight, prompt-only website and SEO workflow skills by Jesse Raber covering launch planning, content maintenance, technical SEO audits, competitor research, Search Console review, and audience content briefs.",
+    "developerName": "Jesse Raber",
+    "category": "Productivity",
+    "capabilities": [
+      "Plan site architecture, staging previews, and launch checklists",
+      "Draft and review website page updates, metadata, and internal links",
+      "Audit technical SEO, HTTP redirects, canonicals, and sitemap coverage",
+      "Analyze search competitors, topic gaps, and local/service page structure",
+      "Review Search Console exports, date windows, and conversion stages",
+      "Turn public forum and community questions into structured content briefs"
+    ],
+    "defaultPrompt": "Use $website-seo-audit or $website-build-and-launch to review or plan a website project."
+  }
+}

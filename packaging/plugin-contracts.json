@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "plugin": "web-builder",
+  "packages": {
+    "web-builder-0.1.0-claude-code-plugin.zip": {
+      "root_prefix": "",
+      "required_files": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        "CHANGELOG.md",
+        "INSTALL.md",
+        "LICENSE",
+        "README.md",
+        "skills/audience-research/SKILL.md",
+        "skills/search-performance-review/SKILL.md",
+        "skills/website-build-and-launch/SKILL.md",
+        "skills/website-competitor-research/SKILL.md",
+        "skills/website-content-and-maintenance/SKILL.md",
+        "skills/website-seo-audit/SKILL.md"
+      ],
+      "skills": [
+        "website-build-and-launch",
+        "website-content-and-maintenance",
+        "website-seo-audit",
+        "website-competitor-research",
+        "search-performance-review",
+        "audience-research"
+      ]
+    },
+    "web-builder-0.1.0-codex-chatgpt-plugin.zip": {
+      "root_prefix": "web-builder/",
+      "required_files": [
+        "web-builder/.codex-plugin/plugin.json",
+        "web-builder/CHANGELOG.md",
+        "web-builder/INSTALL.md",
+        "web-builder/LICENSE",
+        "web-builder/README.md",
+        "web-builder/skills/audience-research/SKILL.md",
+        "web-builder/skills/search-performance-review/SKILL.md",
+        "web-builder/skills/website-build-and-launch/SKILL.md",
+        "web-builder/skills/website-competitor-research/SKILL.md",
+        "web-builder/skills/website-content-and-maintenance/SKILL.md",
+        "web-builder/skills/website-seo-audit/SKILL.md"
+      ],
+      "skills": [
+        "website-build-and-launch",
+        "website-content-and-maintenance",
+        "website-seo-audit",
+        "website-competitor-research",
+        "search-performance-review",
+        "audience-research"
+      ]
+    },
+    "web-builder-0.1.0-antigravity-plugin.zip": {
+      "root_prefix": "",
+      "required_files": [
+        "CHANGELOG.md",
+        "INSTALL.md",
+        "LICENSE",
+        "README.md",
+        "plugin.json",
+        "skills/audience-research/SKILL.md",
+        "skills/search-performance-review/SKILL.md",
+        "skills/website-build-and-launch/SKILL.md",
+        "skills/website-competitor-research/SKILL.md",
+        "skills/website-content-and-maintenance/SKILL.md",
+        "skills/website-seo-audit/SKILL.md"
+      ],
+      "skills": [
+        "website-build-and-launch",
+        "website-content-and-maintenance",
+        "website-seo-audit",
+        "website-competitor-research",
+        "search-performance-review",
+        "audience-research"
+      ]
+    }
+  }
+}

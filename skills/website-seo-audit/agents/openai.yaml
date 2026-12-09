@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website SEO Audit"
+  short_description: "Audit technical SEO, HTTP redirects, canonicals, and sitemap coverage"
+  default_prompt: "Use $website-seo-audit to help plan or review this website task."
